@@ -1,9 +1,11 @@
-# Facciate di Albisola
+# Strade di Albisola
 
-Web app leggera (iPhone Safari / Home Screen) per raccogliere una foto di riferimento per ogni facciata di Albisola Superiore.
+Web app leggera (iPhone Safari / Home Screen / Mac) per raccogliere le foto di riferimento delle strade di Albisola Superiore e Albissola Marina.
 Test personale, non commerciale.
 
+- Si toccano le strade sulla mappa (linee blu = rete OSM selezionabile) per richiederle: l'app crea punti di scatto numerati ogni 20 m lungo l'asse della strada.
+- Ogni punto ha due foto principali (avanti e indietro) più foto extra; si possono aggiungere punti liberi con titolo e nota.
+- Dati e foto stanno in un repository **privato** separato, scritti dal browser con un token fine-grained salvato solo in `localStorage`.
 - Mappa: © contributori OpenStreetMap (ODbL). Satellite opzionale: Esri World Imagery.
-- Le facciate sono precalcolate da OSM (`tools/build_facade.py` → `data/zone-<id>.geojson`): solo geometrie, nessuna foto.
-- Le foto stanno in un repository **privato** separato, scritte dal browser con un token fine-grained salvato solo in `localStorage`.
-- Aggiungere una zona: scaricare l'OSM della nuova area, `python build_facades.py <lon0,lat0,lon1,lat1> <id> "<nome>" <numero_iniziale>`, copiare i due GeoJSON in `data/` e aggiungere la zona a `data/zones.json` (e al precache di `sw.js`).
+- `data/strade.json`: rete stradale (solo geometrie) da OSM, creata con `tools/build_strade.py`.
+- `tools/genera_punti.py`: legge `data/strade-richieste.json` dal repo privato e (ri)genera `data/punti/<strada>.json`.

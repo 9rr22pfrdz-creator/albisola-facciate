@@ -7,22 +7,26 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Facciate">
+<meta name="apple-mobile-web-app-title" content="Strade Albisola">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Facciate di Albisola</title>
-<link rel="manifest" href="manifest.webmanifest?v=20261210165440">
+<title>Strade di Albisola</title>
+<link rel="manifest" href="manifest.webmanifest?v=20261210212545">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261210165440">
-<link rel="stylesheet" href="app.css?v=20261210165440">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261210212545">
+<link rel="stylesheet" href="app.css?v=20261210212545">
 </head>
 <body>
 <div id="map" aria-label="Mappa"></div>
 
 <header id="top">
-  <div id="brand"><b>Facciate</b><span id="prog">…</span></div>
-  <button id="btnTodo" class="pill" aria-pressed="false">Da fare</button>
+  <div id="brand"><b>Strade</b><span id="prog">…</span></div>
   <button id="btnSettings" class="round" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <div id="pills">
+    <button id="btnStrade" class="pill">Strade (0)</button>
+    <button id="btnAdd" class="pill add">＋ Punto</button>
+    <button id="btnTodo" class="pill" aria-pressed="false">Da fare</button>
+  </div>
 </header>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -33,29 +37,69 @@
   <button id="btnLocate" class="fab" aria-label="Dove sono"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
 </div>
 
-<section id="sheet" hidden aria-label="Facciata">
+<section id="sheet" hidden aria-label="Punto">
   <div id="grab"></div>
   <div class="sh-head">
-    <button id="prevF" class="nav" aria-label="Facciata precedente">‹</button>
+    <button id="prevF" class="nav" aria-label="Punto precedente">‹</button>
     <div class="sh-title"><div class="num" id="fNum"></div><div><div id="fStreet" class="street"></div><div id="fSub" class="sub"></div></div></div>
-    <button id="nextF" class="nav" aria-label="Facciata successiva">›</button>
+    <button id="nextF" class="nav" aria-label="Punto successivo">›</button>
     <button id="closeF" class="nav x" aria-label="Chiudi">✕</button>
   </div>
   <div class="sh-body">
-    <div class="row">
-      <span id="fState" class="chip"></span>
-      <a id="btnSV" class="btn ghost" target="_blank" rel="noopener">Street View ↗</a>
-    </div>
-    <div id="thumbs" class="thumbs"></div>
+    <div class="row"><span id="fState" class="chip"></span><a id="btnSVfree" class="btn ghost" target="_blank" rel="noopener" hidden>Street View ↗</a></div>
     <div id="noTok" class="hint" hidden>Per caricare foto serve il codice di accesso. <button id="goSettings" class="link">Inseriscilo qui</button></div>
-    <div id="upRow" class="row">
-      <label class="btn primary" id="lblUp">Carica foto<input id="inpGal" type="file" accept="image/*" multiple class="fi"></label>
-      <label class="btn" id="lblCam">📷 Scatta<input id="inpCam" type="file" accept="image/*" capture="environment" class="fi"></label>
+    <div id="freeFields" hidden>
+      <label class="lbl" for="fTitle">Titolo</label>
+      <input id="fTitle" type="text" autocomplete="off" placeholder="Es. Fontana di piazza…">
+      <label class="lbl" for="fNote">Motivo / nota</label>
+      <textarea id="fNote" rows="2" placeholder="Perché hai aggiunto questo punto?"></textarea>
     </div>
-    <label class="lbl" for="notes">Nota</label>
-    <textarea id="notes" rows="2" placeholder="Es. negozio, portone verde, scalini…" enterkeyhint="done"></textarea>
-    <button id="btnDone" class="btn wide"></button>
+    <div id="dirs" class="dirs">
+      <div class="dir" id="dirAv"><div class="dirh"><b>Avanti ↑</b><a class="btn ghost sm" id="svAv" target="_blank" rel="noopener">Street View ↗</a></div><div class="thumbs" id="thAv"></div><div class="row"><button class="btn primary sm up" data-role="avanti">Carica</button><button class="btn sm cam" data-role="avanti" aria-label="Scatta">📷</button></div></div>
+      <div class="dir" id="dirIn"><div class="dirh"><b>Indietro ↓</b><a class="btn ghost sm" id="svIn" target="_blank" rel="noopener">Street View ↗</a></div><div class="thumbs" id="thIn"></div><div class="row"><button class="btn primary sm up" data-role="indietro">Carica</button><button class="btn sm cam" data-role="indietro" aria-label="Scatta">📷</button></div></div>
+    </div>
+    <div class="dir wide" id="dirEx"><div class="dirh"><b id="exLabel">Altre foto (lati, dettagli)</b></div><div class="thumbs" id="thEx"></div><div class="row"><button class="btn sm up" id="exUp" data-role="extra">Carica</button><button class="btn sm cam" id="exCam" data-role="extra" aria-label="Scatta">📷</button></div></div>
+    <div id="notesBlk"><label class="lbl" for="notes">Nota</label>
+    <textarea id="notes" rows="2" placeholder="Es. parcheggi a spina, cantiere, portone verde…" enterkeyhint="done"></textarea></div>
+    <button id="btnDel" class="btn danger wide" hidden>Elimina questo punto</button>
     <div id="fInfo" class="tiny"></div>
+    <input id="inpGal" type="file" accept="image/*" multiple class="fi">
+    <input id="inpCam" type="file" accept="image/*" capture="environment" class="fi">
+  </div>
+</section>
+
+<section id="ssheet" hidden aria-label="Strada">
+  <div id="grab2"></div>
+  <div class="sh-head"><div class="sh-title"><div class="num st">⟿</div><div><div id="sName" class="street"></div><div id="sSub" class="sub"></div></div></div><button id="closeS2" class="nav x" aria-label="Chiudi">✕</button></div>
+  <div class="sh-body">
+    <div id="sProg" class="hint"></div>
+    <div id="sBar" class="bar" hidden><i></i></div>
+    <button id="sBtn" class="btn wide primary"></button>
+    <button id="sGo" class="btn wide ghost" hidden>Vai al primo punto</button>
+    <div id="sNoTok" class="hint" hidden>Per richiedere strade serve il codice di accesso. <button id="goSettings2" class="link">Inseriscilo qui</button></div>
+  </div>
+</section>
+
+<section id="asheet" hidden aria-label="Nuovo punto">
+  <div class="sh-head"><div class="sh-title"><div class="num fr">★</div><div><div class="street">Nuovo punto</div><div class="sub">Tocca la mappa o trascina il segnaposto viola</div></div></div><button id="aCancel" class="nav x" aria-label="Annulla">✕</button></div>
+  <div class="sh-body">
+    <label class="lbl" for="aTitle">Titolo</label>
+    <input id="aTitle" type="text" autocomplete="off" placeholder="Es. Fontana di piazza, rotonda, chiesa…">
+    <label class="lbl" for="aNote">Motivo / nota</label>
+    <textarea id="aNote" rows="2" placeholder="Perché è un punto di interesse?"></textarea>
+    <div class="row"><button id="aOk" class="btn primary" style="flex:1">Aggiungi punto</button><button id="aCancel2" class="btn ghost">Annulla</button></div>
+  </div>
+</section>
+
+<section id="lists" class="modal" hidden>
+  <div class="modal-card">
+    <div class="sh-head"><div class="street">Strade richieste</div><button id="closeL" class="nav x" aria-label="Chiudi">✕</button></div>
+    <div class="sh-body">
+      <div id="listS"></div>
+      <div class="lbl">Punti liberi</div>
+      <div id="listF"></div>
+      <p class="tiny">Per aggiungere una strada, toccala sulla mappa: le linee blu sono le strade selezionabili.</p>
+    </div>
   </div>
 </section>
 
@@ -91,14 +135,14 @@
       <div id="syncInfo" class="hint"></div>
       <div class="row"><button id="btnSync" class="btn">Aggiorna ora</button><button id="btnQueue" class="btn ghost">Riprova coda</button></div>
       <div id="queueList" class="tiny"></div>
-      <p class="tiny credits">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Satellite: Esri World Imagery. Versione <span id="ver">20261210165440</span>.</p>
+      <p class="tiny credits">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Satellite: Esri World Imagery. Versione <span id="ver">20261210212545</span>.</p>
     </div>
   </div>
 </section>
 
 <div id="viewer" hidden><button id="vClose" class="nav x" aria-label="Chiudi">✕</button><img id="vImg" alt=""><div class="vbar"><span id="vCap"></span><button id="vDel" class="btn danger">Elimina</button></div></div>
 
-<script src="vendor/leaflet/leaflet.js?v=20261210165440"></script>
-<script src="app.js?v=20261210165440"></script>
+<script src="vendor/leaflet/leaflet.js?v=20261210212545"></script>
+<script src="app.js?v=20261210212545"></script>
 </body>
 </html>
