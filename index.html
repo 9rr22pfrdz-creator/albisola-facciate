@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-title" content="Strade Albisola">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Strade di Albisola</title>
-<link rel="manifest" href="manifest.webmanifest?v=20261210212545">
+<link rel="manifest" href="manifest.webmanifest?v=20261210224758">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261210212545">
-<link rel="stylesheet" href="app.css?v=20261210212545">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261210224758">
+<link rel="stylesheet" href="app.css?v=20261210224758">
 </head>
 <body>
 <div id="map" aria-label="Mappa"></div>
@@ -54,6 +54,7 @@
       <label class="lbl" for="fNote">Motivo / nota</label>
       <textarea id="fNote" rows="2" placeholder="Perché hai aggiunto questo punto?"></textarea>
     </div>
+    <div id="pasteHint" class="pastehint" hidden><span>Incolla lo screenshot con <kbd>⌘V</kbd> (o <kbd>Ctrl+V</kbd>) · puoi anche trascinare un'immagine sul riquadro</span><label class="sw"><input type="checkbox" id="autoAdv"> Avanti automatico</label></div>
     <div id="dirs" class="dirs">
       <div class="dir" id="dirAv"><div class="dirh"><b>Avanti ↑</b><a class="btn ghost sm" id="svAv" target="_blank" rel="noopener">Street View ↗</a></div><div class="thumbs" id="thAv"></div><div class="row"><button class="btn primary sm up" data-role="avanti">Carica</button><button class="btn sm cam" data-role="avanti" aria-label="Scatta">📷</button></div></div>
       <div class="dir" id="dirIn"><div class="dirh"><b>Indietro ↓</b><a class="btn ghost sm" id="svIn" target="_blank" rel="noopener">Street View ↗</a></div><div class="thumbs" id="thIn"></div><div class="row"><button class="btn primary sm up" data-role="indietro">Carica</button><button class="btn sm cam" data-role="indietro" aria-label="Scatta">📷</button></div></div>
@@ -135,14 +136,14 @@
       <div id="syncInfo" class="hint"></div>
       <div class="row"><button id="btnSync" class="btn">Aggiorna ora</button><button id="btnQueue" class="btn ghost">Riprova coda</button></div>
       <div id="queueList" class="tiny"></div>
-      <p class="tiny credits">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Satellite: Esri World Imagery. Versione <span id="ver">20261210212545</span>.</p>
+      <p class="tiny credits">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Satellite: Esri World Imagery. Versione <span id="ver">20261210224758</span>.</p>
     </div>
   </div>
 </section>
 
 <div id="viewer" hidden><button id="vClose" class="nav x" aria-label="Chiudi">✕</button><img id="vImg" alt=""><div class="vbar"><span id="vCap"></span><button id="vDel" class="btn danger">Elimina</button></div></div>
 
-<script src="vendor/leaflet/leaflet.js?v=20261210212545"></script>
-<script src="app.js?v=20261210212545"></script>
+<script src="vendor/leaflet/leaflet.js?v=20261210224758"></script>
+<script src="app.js?v=20261210224758"></script>
 </body>
 </html>
