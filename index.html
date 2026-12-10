@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Facciate">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Facciate di Albisola</title>
+<link rel="manifest" href="manifest.webmanifest?v=20261210165440">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=20261210165440">
+<link rel="stylesheet" href="app.css?v=20261210165440">
+</head>
+<body>
+<div id="map" aria-label="Mappa"></div>
+
+<header id="top">
+  <div id="brand"><b>Facciate</b><span id="prog">…</span></div>
+  <button id="btnTodo" class="pill" aria-pressed="false">Da fare</button>
+  <button id="btnSettings" class="round" aria-label="Impostazioni"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="banner" hidden></div>
+
+<div id="fabs">
+  <button id="btnLayer" class="fab" aria-label="Cambia mappa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16 9.5 5 9.5-5"/></svg></button>
+  <button id="btnLocate" class="fab" aria-label="Dove sono"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></button>
+</div>
+
+<section id="sheet" hidden aria-label="Facciata">
+  <div id="grab"></div>
+  <div class="sh-head">
+    <button id="prevF" class="nav" aria-label="Facciata precedente">‹</button>
+    <div class="sh-title"><div class="num" id="fNum"></div><div><div id="fStreet" class="street"></div><div id="fSub" class="sub"></div></div></div>
+    <button id="nextF" class="nav" aria-label="Facciata successiva">›</button>
+    <button id="closeF" class="nav x" aria-label="Chiudi">✕</button>
+  </div>
+  <div class="sh-body">
+    <div class="row">
+      <span id="fState" class="chip"></span>
+      <a id="btnSV" class="btn ghost" target="_blank" rel="noopener">Street View ↗</a>
+    </div>
+    <div id="thumbs" class="thumbs"></div>
+    <div id="noTok" class="hint" hidden>Per caricare foto serve il codice di accesso. <button id="goSettings" class="link">Inseriscilo qui</button></div>
+    <div id="upRow" class="row">
+      <label class="btn primary" id="lblUp">Carica foto<input id="inpGal" type="file" accept="image/*" multiple class="fi"></label>
+      <label class="btn" id="lblCam">📷 Scatta<input id="inpCam" type="file" accept="image/*" capture="environment" class="fi"></label>
+    </div>
+    <label class="lbl" for="notes">Nota</label>
+    <textarea id="notes" rows="2" placeholder="Es. negozio, portone verde, scalini…" enterkeyhint="done"></textarea>
+    <button id="btnDone" class="btn wide"></button>
+    <div id="fInfo" class="tiny"></div>
+  </div>
+</section>
+
+<section id="settings" class="modal" hidden>
+  <div class="modal-card">
+    <div class="sh-head"><div class="street">Impostazioni</div><button id="closeS" class="nav x" aria-label="Chiudi">✕</button></div>
+    <div class="sh-body">
+      <label class="lbl" for="tok">Codice di accesso GitHub</label>
+      <input id="tok" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="row"><button id="saveTok" class="btn primary">Salva e verifica</button><button id="delTok" class="btn ghost">Rimuovi</button></div>
+      <div id="tokMsg" class="hint"></div>
+
+      <details id="guide">
+        <summary>Come ottenere il codice</summary>
+        <ol class="guide">
+          <li>Apri <b>github.com</b> in Safari e accedi.</li>
+          <li>Tocca la tua <b>foto profilo</b> (in alto a destra, oppure dal menu ☰) → <b>Settings</b>.</li>
+          <li>Nella barra laterale (su iPhone: tocca il menu in alto) scorri fino a <b>Developer settings</b>.</li>
+          <li>Sotto <b>Personal access tokens</b> tocca <b>Fine-grained tokens</b>, poi <b>Generate new token</b>.</li>
+          <li><b>Token name</b>: per esempio “Facciate Albisola”.</li>
+          <li><b>Expiration</b>: scegli una scadenza, per esempio 90 giorni. Alla scadenza ne crei uno nuovo.</li>
+          <li><b>Resource owner</b>: lascia il tuo account.</li>
+          <li><b>Repository access</b> → <b>Only select repositories</b>, poi nel menu <b>Selected repositories</b> scegli solo <b>albisola-facciate-foto</b>.</li>
+          <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> → <b>Read and write</b> (se vedi <b>Add permissions</b>, toccalo e scegli Contents). Il permesso <b>Metadata: Read-only</b> si aggiunge da solo.</li>
+          <li>Tocca <b>Generate token</b>, poi copia il codice che inizia con <code>github_pat_</code>. Lo vedi una volta sola.</li>
+          <li>Torna qui, incollalo nel campo qui sopra e tocca <b>Salva e verifica</b>.</li>
+        </ol>
+        <p class="tiny">Scorciatoia: <a id="prefill" target="_blank" rel="noopener">apri il modulo già compilato</a> (nome, scadenza e permesso Contents). Devi solo scegliere il repository <b>albisola-facciate-foto</b>.</p>
+        <p class="tiny">Il codice resta solo su questo telefono, nella memoria del browser. Non viene mai salvato nel sito.</p>
+      </details>
+
+      <div class="lbl">Sincronizzazione</div>
+      <div id="syncInfo" class="hint"></div>
+      <div class="row"><button id="btnSync" class="btn">Aggiorna ora</button><button id="btnQueue" class="btn ghost">Riprova coda</button></div>
+      <div id="queueList" class="tiny"></div>
+      <p class="tiny credits">Mappa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Satellite: Esri World Imagery. Versione <span id="ver">20261210165440</span>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="viewer" hidden><button id="vClose" class="nav x" aria-label="Chiudi">✕</button><img id="vImg" alt=""><div class="vbar"><span id="vCap"></span><button id="vDel" class="btn danger">Elimina</button></div></div>
+
+<script src="vendor/leaflet/leaflet.js?v=20261210165440"></script>
+<script src="app.js?v=20261210165440"></script>
+</body>
+</html>

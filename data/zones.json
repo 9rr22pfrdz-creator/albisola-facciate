@@ -1,0 +1,1 @@
+{"zones":[{"id":"centro","name":"Centro: lungomare, Corso Ferrari e centro storico","bbox":[8.5085,44.3288,8.5178,44.3342],"facades":"data/zone-centro.geojson","buildings":"data/buildings-centro.geojson"}]}
